@@ -13,8 +13,8 @@ The app's source lives in a separate private repository. Nothing here exposes it
 **These pages serve the App Store and Google Play simultaneously. Do not create a second site for
 Android.**
 
-Both platforms ship from the same codebase with identical behaviour — fully offline, no account, no
-network requests — so a single privacy policy describes both accurately. Page content is deliberately
+Both platforms ship from the same codebase with identical behaviour — works offline, no account,
+anonymous statistics and optional feedback through Firebase — so a single privacy policy describes both accurately. Page content is deliberately
 platform-neutral: device-specific instructions name iOS *and* Android, and nothing refers to one
 store alone.
 
@@ -69,15 +69,13 @@ Apple must be able to reach the privacy policy URL without signing in.
 
 The public support address shown on all three pages is `mindcraft9988@gmail.com`.
 
-This is deliberately **not** the Apple Developer account address (`allen8823@icloud.com`). Publishing
-an Apple ID invites targeted phishing, and Apple does not require the two to match. To change the
-public address later, update it in `index.html`, `privacy.html`, and `privacy-zh.html`.
+This is deliberately different from the developer account address, and Apple does not require the two
+to match. Do not write the account address in this repository. To change the public address later, update it in `index.html`, `privacy.html`, and `privacy-zh.html`.
 
 ## Accuracy
 
-The privacy policy states that the app collects no data, makes no network requests, and contains no
-third-party analytics, advertising, or tracking SDKs. This was verified against the app source: no
-`fetch`, `axios`, `XMLHttpRequest`, or `WebSocket` calls, and no analytics or crash-reporting
-dependencies.
+From app version 1.8.0 the privacy policy states that the app sends anonymous usage statistics
+(Firebase Analytics) and feedback the user chooses to send (Cloud Firestore), and uses Remote Config
+and App Check. The app has no ads, does not collect the advertising ID, and has no accounts.
 
-**If the app ever gains a backend, analytics, or ads, update the policy before that version ships.**
+**If the app starts collecting anything else, update the policy before that version ships.**
